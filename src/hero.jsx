@@ -15,16 +15,16 @@ function Hero() {
         <div className="   flex flex-col sm:flex-row gap-4 justify-center px-6">
           {/*flex-col -appear vertically on small screens, horizontally on larger screens */}
           <a
-            href="#contact"
-            className="bg-pink-500 text-white px-4 py-2 rounded"
+            href="/Contact"
+            className="bg-pink-500 text-white px-4 py-2 rounded shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
             Enroll your child
           </a>
           {/*<a> navigates to another page or section */}
           {/*button performs an action such as submitting a form  */}
           <a
-            href="#programs"
-            className="bg-blue-500 text-white px-4 py-2 rounded"
+            href="/Programs"
+            className="bg-blue-500 text-white px-4 py-2 rounded  hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
           >
             Learn more
           </a>

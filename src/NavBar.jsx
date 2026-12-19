@@ -1,15 +1,17 @@
+import { Link } from "react-router-dom";
+
 function NavBar() {
   return (
-    <div className=" flex flex-row justify-between px-20  ">
-      <div className="text-[28px] mb:text-[8px]">
+    <div className=" flex flex-row justify-between px-20 item-center ">
+      <div className="text-[18px] font-bold md:text-[25px] ">
         <h1>Banner Of Excellence Schools</h1>
       </div>
-      <div className="flex flex-row gap-4 text-[19px] pt-[5px] ">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#programs">Program</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
+      <div className="flex flex-row gap-6 text-[14px] pt-[5px] md:text-[19px] md:gap-6 font-semibold ">
+        <Link to="/">Home</Link>
+        <Link to="/About">About</Link>
+        <Link to="/Programs">Program</Link>
+        <Link to="/Gallery">Gallery</Link>
+        <Link to="/Contact">Contact</Link>
       </div>
     </div>
   );
