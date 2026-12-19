@@ -1,0 +1,139 @@
+step1 -npm create vite@latest school-website
+    -farmwork-react
+    -varitant - javascript 
+    - linter to use - Eslint
+step2 -npm install tailwindcss @tailwindcss/vite
+        -to install the tailwindcss
+        - add tailwind css
+        -add frontend for test 
+        -cd school-website
+        -npm run
+        -npm run dev
+// successfully added react vite and tailwind css plugin 
+
+Phase 1 — React fundamentals
+Starting here
+
+1. What is React? How does it work?
+=>React is a JavaScript library used to build user interfaces.
+    In traditional HTML, we could write all these elements in one large HTML file.
+    But React lets us divide the website into smaller, reusable pieces called components.
+
+2. What is JSX? HTML vs JSX.
+=>JavaScript Syntax Extension is a syntax extension for JavaScript that lets you write HTML-like markup directly inside JavaScript files.
+    JSX expects one parent element around the returned sibling elements.
+    <> </> is a React Fragment.
+
+
+3. React components and component structure.
+=>React components are independent, reusable JavaScript functions that return JSX to describe what should appear on the screen.
+    -Component names must start with a capital letter (e.g., UserProfile, not userProfile).
+    -React uses className to assign CSS classes to elements.
+    
+
+##object is a self-contained bundle of data and actions (functions) that models a specific entity.
+
+4. JavaScript inside JSX: {}.
+=>Anything inside {} is executed as JavaScript before React renders the final output.
+    
+5. Props: passing information between components.
+=>properties 
+    -props is an object containing the information passed to the component.
+    -An object stores information in key-value pairs.
+    -one component can display different information depending on the values it receives
+
+   *const [name, age] = student;
+   -This is called array destructuring.
+    -Array destructuring follows the position of elements, not their names.
+
+6. State and useState: making UI interactive.
+=>useState is a React Hook that allows functional components to remember information (called state) and update the UI when that information changes.
+  - React hook a special JavaScript function that lets functional components use React features
+   - allows React to remember information that can change while the component is running.
+    -you cannot use useState outside a React component or a custom Hook.
+    
+7. Event handling: onClick, onChange, etc.
+    - Clicking a button.
+    - Typing into an input.
+    - Submitting a form.
+    - Moving the mouse.
+
+<section> is a semantic HTML element used to group related content into a meaningful section of a webpage.
+
+8. Conditional rendering and lists.
+
+Phase 2 — Tailwind CSS fundamentals
+1. What is Tailwind CSS? Utility-first CSS.
+    -Instead of writing separate CSS rules, Tailwind lets us apply styling directly through class names.
+    - the properties 
+2. Understanding className and utility classes.
+3. Colors, font sizes, font weights and typography
+    -font size=text-[19px]
+    -color = properties-color-shade
+    -font weight = font-semibold 
+    -text aligment = text-left,text-justify
+    -
+.
+4. Margin, padding, width and height.
+    -margin= m
+    -padding= p
+    -width= w
+    -height= h
+
+5. Flexbox and CSS Grid. 
+    -Flexbox= flex flex-col
+    -Grid= grid-cols-3
+    
+6. Background images, borders, shadows and effects.
+    -Background= bg 
+    -bg-[url('...')]
+    -borders= border ,color= border-color-shade , radius= rounded-full
+    -shadow= shadow-md ,color = shadow-color
+    -
+7. Hover, focus and transitions.
+8. Responsive design.
+
+React Router 
+    -It allows us to navigate between different pages without reloading the entire website.
+    -Multi-page navigation
+    
+step 1 :install
+    - npm install react-router-dom
+
+## component composition
+=>We are reusing existing components, not rewriting them
+## component Reusability 
+=>don't need to rewrite the code from different files we can just use them by importing them.
+
+##  Three steps of react :
+1. Export the component from its original file.
+2. Import the component into the file where you want to use it.
+3. Render it using its JSX tag, such as <Hero />.
+
+##One important distinction
+- Hero.jsx contains the actual Hero component code.
+- Home.jsx decides where the Hero component appears on the homepage.
+- App.jsx will decide which page appears based on the URL.
+
+1. BrowserRouter – enable routing.
+2. Routes – create a container for routes.
+3. Route – connect URLs with components.
+
+
+##Component	Role
+<BrowserRouter>
+	-Wraps your entire app and listens to changes in the browser's URL.
+    -enables routing.
+
+<Routes>
+	-Looks through all its child <Route> elements and renders the first one that matches the current URL.
+    -tell React which component should appear for each URL.
+
+<Route>
+	Connects a specific URL path (like "/about") to the component you want to display via the element prop.
+
+##Attribute
+path	
+    -The URL that React should look for.
+element
+	-The component React should display when that URL matches.
