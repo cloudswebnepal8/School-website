@@ -1,22 +1,50 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
+const links = [
+  ["Home", "/"],
+  ["About", "/About"],
+  ["Program", "/Programs"],
+  ["Gallery", "/Gallery"],
+  ["Contact", "/Contact"],
+];
+
 function NavBar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <div className=" flex flex-row justify-between px-20 item-center ">
-      <div className="text-[18px] font-bold md:text-[25px] ">
-        <h1>Banner Of Excellence Schools</h1>
+    <nav className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 lg:px-20">
+      <h1 className="flex-1 text-[18px] font-bold md:text-[25px]">
+        Banner Of Excellence Schools
+      </h1>
+
+      {/* Menu button: only shows on small screens */}
+      <button
+        type="button"
+        className="p-2 text-2xl md:hidden"
+        onClick={() => setOpen(!open)}
+        aria-label="Toggle menu"
+        aria-expanded={open}
+      >
+        {open ? "✕" : "☰"}
+      </button>
+
+      {/* Stacked on phones, in a row from md upwards */}
+      <div
+        className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 font-semibold md:flex md:w-auto md:flex-row md:gap-6`}
+      >
+        {links.map(([label, path]) => (
+          <Link key={path} to={path} onClick={() => setOpen(false)}>
+            {label}
+          </Link>
+        ))}
       </div>
-      <div className="flex flex-row gap-6 text-[14px] pt-[5px] md:text-[19px] md:gap-6 font-semibold ">
-        <Link to="/">Home</Link>
-        <Link to="/About">About</Link>
-        <Link to="/Programs">Program</Link>
-        <Link to="/Gallery">Gallery</Link>
-        <Link to="/Contact">Contact</Link>
-      </div>
-    </div>
+    </nav>
   );
 }
+
 export default NavBar;
+
 {
   /*React components must return one parent element.*/
 }
